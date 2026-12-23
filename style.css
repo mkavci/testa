@@ -32,3 +32,22 @@ footer{border-top:1px solid var(--line);padding-block:24px;margin-top:24px}
 input,textarea,select{width:100%;padding:9px;margin:4px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+
+/* Telefon */
+input,textarea,select{font-size:16px}
+body{overflow-wrap:anywhere}
+@media(max-width:699px){
+header .wrap{flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding-top:6px}
+nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px}
+nav a{padding:10px 4px;font-weight:600}
+section{scroll-margin-top:120px;padding-block:20px}
+.hero{padding-block:16px;gap:12px;text-align:center}
+.hero>img{order:-1;width:min(70%,280px);margin:auto}
+.hero .btn{display:block;width:100%;padding:13px;margin-bottom:8px}
+.hero br{display:none}.hero p{margin-bottom:16px}
+.small{gap:10px}
+.foot{flex-wrap:wrap}.foot .btn{padding:11px 14px}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.disc{width:84px;height:84px;margin-inline:auto;padding:14px}
+.row{flex-wrap:wrap}.tabs .btn{flex:1 0 30%}
+}
