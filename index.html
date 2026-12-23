@@ -1,7 +1,54 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png"><title>BBS Auto | Servis, tamir ve yedek parça</title></head><body>
-<header><div class="wrap"><a class="brand" href="#"><img src="logo.png" alt="">BBS Auto</a><nav><a href="#hizmetler">Hizmetler</a><a href="#urunler">Ürünler</a><a href="#blog">Blog</a><a href="#iletisim">İletişim</a></nav><button class="btn ghost" id="theme" aria-label="Gece / gündüz">◐</button></div></header>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap"><style>
+:root{--bg:#eef1f5;--card:#fff;--soft:#f3f5f8;--fg:#121a26;--muted:#5d6877;--line:#dde2ea;--line2:#c3cad6;--ac:#1f5eff;--acs:#1f5eff1a;--sh:0 1px 2px #121a260f,0 8px 24px #121a260f}
+:root[data-theme=dark]{--bg:#0d1219;--card:#161d27;--soft:#1e2733;--fg:#eaeef4;--muted:#97a3b4;--line:#28323f;--line2:#3a4656;--ac:#5b8cff;--acs:#5b8cff29;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.3}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.brand{display:flex;align-items:center;gap:8px;font:700 1.1rem "Space Grotesk",sans-serif;margin-right:auto}.brand img{width:48px;height:auto}
+.ib{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font-size:1.1rem}
+nav{display:none;position:absolute;top:58px;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--sh)}
+nav.open{display:block}nav a{display:block;padding:14px 20px;border-top:1px solid var(--line);font-weight:600}
+@media(min-width:800px){#menu{display:none}nav{display:flex;position:static;border:0;box-shadow:none;background:none}nav a{border:0;padding:8px 12px}}
+.hero{padding-block:24px 8px;text-align:center}.hero>img{width:180px;height:auto;margin:0 auto 8px}.hero h1{font-size:1.8rem}.hero p{color:var(--muted);margin:6px 0 16px}
+.acts{display:flex;gap:10px;justify-content:center}
+section{padding-block:22px;scroll-margin-top:60px}section>h2{font-size:1.35rem;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;border:0;border-radius:9px;padding:10px 14px;font:600 .86rem Inter,sans-serif;white-space:nowrap}
+.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line2)}
+input{width:100%;font-size:16px;padding:11px 14px;margin-bottom:12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--fg)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.small{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:900px){.small{grid-template-columns:repeat(4,1fr)}}
+.card{min-width:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--sh);overflow:hidden;transition:.25s}
+@media(hover:hover){.card:hover{transform:translateY(-4px);border-color:var(--ac)}.logos a:hover .disc{transform:translateY(-4px)}}
+.head{display:flex;gap:10px;align-items:center;padding:10px 12px}.head h3{font-size:.9rem}.icon{width:32px;height:32px;flex:none;border-radius:8px;background:var(--acs);display:grid;place-items:center}
+.desc{flex:1;padding:9px 12px 11px;border-top:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:.78rem}
+.media{position:relative;aspect-ratio:16/10;background:var(--soft);border-bottom:1px solid var(--line)}.media img{width:100%;height:100%;object-fit:cover}.media img.ph{object-fit:contain;padding:14%}
+.pill,.off,.tag{position:absolute;font-size:.75rem;font-weight:600;padding:5px 10px;border-radius:8px}
+.pill{top:12px;left:12px;border-radius:99px;background:#dff5ec;color:#12805c}.pill.low{background:#fdf0d5;color:#a15c07}.pill.out{background:#fde4e1;color:#b42318}
+.off{top:12px;right:12px;background:#d92d20;color:#fff}.tag{left:12px;bottom:12px;background:#0e141eb3;color:#fff;border:1px solid #fff4}
+.body{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.chip{align-self:flex-start;font-size:.75rem;font-weight:600;color:var(--ac);background:var(--acs);padding:4px 10px;border-radius:6px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;border-top:1px dashed var(--line);padding-top:10px}.specs span{font-size:.78rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+.date{font-size:.76rem;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:8px}
+.body h3{font-size:1.1rem}.ex{color:var(--muted);font-size:.86rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--soft);border-top:1px solid var(--line)}
+.price{font:700 1.2rem "Space Grotesk",sans-serif}del{display:block;font:400 .8rem Inter,sans-serif;color:var(--muted)}
+.au{display:flex;gap:8px;align-items:center;font-size:.82rem;font-weight:600;min-width:0}.au i{width:30px;height:30px;flex:none;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;text-align:center;font-size:.8rem;font-weight:600;color:var(--muted)}@media(min-width:700px){.logos{grid-template-columns:repeat(6,1fr)}}
+.disc{width:88px;height:88px;margin:0 auto 8px;padding:3px;border-radius:50%;background:conic-gradient(var(--ac),#8b5cf6,#06b6d4,var(--ac));box-shadow:var(--sh);transition:.3s}
+.disc span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;color:#121a26;font-size:1.2rem;overflow:hidden}.disc img{width:62%;height:62%;object-fit:contain}
+#faqs{background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}details+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:13px 14px;font-weight:600}summary::-webkit-details-marker{display:none}
+summary::after{content:"⌄";flex:none;width:26px;height:26px;border-radius:8px;background:var(--acs);color:var(--ac);text-align:center;line-height:18px}
+details[open] summary{background:var(--soft)}details[open] summary::after{transform:rotate(180deg)}details p{padding:11px 14px 14px;color:var(--muted)}
+dialog{margin:auto;width:92%;max-width:600px;padding:20px;border:0;border-radius:14px;background:var(--card);color:var(--fg);white-space:pre-line}
+footer{border-top:1px solid var(--line);padding-block:24px;background:var(--card)}
+</style><link rel="icon" href="logo.png"><title>BBS Auto | Servis, tamir ve yedek parça</title></head><body>
+<header><div class="wrap"><a class="brand" href="#"><img src="logo.png" width="48" alt="">BBS Auto</a><nav id="nav"><a href="#hizmetler">Hizmetler</a><a href="#urunler">Ürünler</a><a href="#blog">Blog</a><a href="#iletisim">İletişim</a></nav><button class="ib" id="theme" aria-label="Gece / gündüz">◐</button><button class="ib" id="menu" aria-label="Menü">☰</button></div></header>
 <main class="wrap">
-<div class="hero"><div><h1>Aracınız emin ellerde</h1><p>Servis, tamir ve yedek parça aynı dükkanda.</p><br><a class="btn" id="call">Hemen ara</a> <a class="btn ghost" href="#urunler">Ürünlere bak</a></div><img src="logo.png" alt="BBS Auto"></div>
+<div class="hero"><img src="logo.png" width="180" alt="BBS Auto"><h1>Aracınız emin ellerde</h1><p>Servis, tamir ve yedek parça aynı dükkanda.</p><div class="acts"><a class="btn" id="call">Hemen ara</a><a class="btn ghost" href="#urunler">Ürünlere bak</a></div></div>
 <section id="hizmetler"><h2>Hizmetlerimiz</h2><div class="grid small" id="services"></div></section>
 <section id="urunler"><h2>Ürünler</h2><input id="search" placeholder="Ürün ara" aria-label="Ürün ara"><div class="grid" id="products"></div></section>
 <section><h2>Çalıştığımız markalar</h2><div class="logos" id="brands"></div></section>
@@ -10,4 +57,44 @@
 </main>
 <footer id="iletisim"><div class="wrap" id="contact"></div></footer>
 <dialog id="modal"></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script>
+const $ = id => document.getElementById(id);
+const demo = {
+  services: [["Periyodik bakım","Yağ, filtre ve genel kontrol."],["Fren servisi","Balata ve disk değişimi."],["Rot balans","Düzgün sürüş ve az aşınma."],["Oto elektrik","Akü ve arıza tespiti."]].map(([title,description])=>({title,description,icon:"🔧"})),
+  products: [{name:"Fren balatası",category:"Fren",price:900,old_price:1100,stock:8,specs:"Ön takım"},{name:"60 Ah akü",category:"Elektrik",price:2800,stock:0,specs:"12V"}],
+  brands: [{name:"Örnek Marka"},{name:"Deneme Parça"}],
+  posts: [{title:"Kış bakımında neler kontrol edilir?",category:"Bakım",excerpt:"Akü, antifriz ve lastikler.",content:"Örnek yazı.",author:"BBS Auto",created_at:new Date()}],
+  faqs: [{question:"Randevu gerekli mi?",answer:"Şart değil ama beklememek için arayabilirsiniz."}]
+};
+const tl = n => Number(n).toLocaleString("tr-TR") + " ₺";
+const media = (x, extra) => `<div class="media"><img ${x.image ? `src="${esc(x.image)}"` : 'class="ph" src="logo.png"'} alt="">${extra}</div>`;
+let data = {};
+const mask = n => { const w = String(n || "BBS Auto").trim().split(/\s+/); return (w.length < 2 ? w[0] : w[0] + " " + w.at(-1)[0] + "*****").toLocaleUpperCase("tr"); };
+const view = {
+  services: s => `<div class="card"><div class="head"><span class="icon">${esc(s.icon || "🔧")}</span><h3>${esc(s.title)}</h3></div><p class="desc">${esc(s.description)}</p></div>`,
+  products: p => { const sale = +p.old_price > +p.price;
+    return `<article class="card">${media(p, `<span class="pill ${p.stock > 5 ? "" : p.stock > 0 ? "low" : "out"}">● ${p.stock > 5 ? "Stokta" : p.stock > 0 ? "Son " + +p.stock + " adet" : "Tükendi"}</span>${sale ? `<span class="off">%${Math.round(100 - p.price / p.old_price * 100)}</span>` : ""}`)}<div class="body"><span class="chip">${esc(p.category || "Ürün")}</span><h3>${esc(p.name)}</h3><div class="specs">${String(p.specs || "").split(",").filter(Boolean).slice(0,3).map(s => `<span>${esc(s.trim())}</span>`).join("")}</div></div><div class="foot"><div class="price">${sale ? `<del>${tl(p.old_price)}</del>` : ""}${tl(p.price)}</div><a class="btn" href="tel:${esc(CFG.phone.replace(/\s/g,""))}">Sor / sipariş ver</a></div></article>`; },
+  brands: b => `<a ${/^https?:/.test(b.url) ? `href="${esc(b.url)}" target="_blank" rel="noopener"` : ""}><div class="disc"><span>${b.logo ? `<img src="${esc(b.logo)}" alt="">` : esc(b.name.slice(0,2))}</span></div>${esc(b.name)}</a>`,
+  posts: (p,i) => `<article class="card">${media(p, `<span class="tag">${esc(p.category || "Blog")}</span>`)}<div class="body"><div class="date">📅 ${new Date(p.created_at).toLocaleString("tr-TR",{dateStyle:"long",timeStyle:"short"})}</div><h3>${esc(p.title)}</h3><p class="ex">${esc(p.excerpt)}</p></div><div class="foot"><div class="au"><i>${esc(mask(p.author)[0])}</i>${esc(mask(p.author))}</div><button class="btn" data-post="${i}">Devamını oku</button></div></article>`,
+  faqs: f => `<details name="sss"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`
+};
+const draw = (t, list = data[t]) => $(t).innerHTML = list.map(view[t]).join("") || "<p>Henüz kayıt yok.</p>";
+Object.keys(view).forEach(async t => {
+  if (db) {
+    const r = await db.from(t).select("*").order("created_at", { ascending: false });
+    if (r.error) return $(t).textContent = "Yüklenemedi, sayfayı yenileyin.";
+    data[t] = r.data;
+  } else data[t] = demo[t];
+  draw(t);
+});
+$("search").oninput = e => { const q = e.target.value.toLocaleLowerCase("tr"); draw("products", (data.products || []).filter(p => (p.name + " " + p.category).toLocaleLowerCase("tr").includes(q))); };
+$("posts").onclick = e => { const p = data.posts[e.target.dataset.post]; if (!p) return; $("modal").innerHTML = `<h2>${esc(p.title)}</h2><p>${esc(p.content)}</p><form method="dialog"><button class="btn">Kapat</button></form>`; $("modal").showModal(); };
+$("call").href = "tel:" + CFG.phone.replace(/\s/g,"");
+$("contact").innerHTML = `<h2>İletişim</h2><p>${esc(CFG.phone)}<br>${esc(CFG.address)}<br>${esc(CFG.hours)}</p>`;
+const setTheme = t => document.documentElement.dataset.theme = t;
+try { setTheme(localStorage.theme || "light"); } catch {}
+$("theme").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; setTheme(t); try { localStorage.theme = t; } catch {} };
+
+$("menu").onclick = () => $("nav").classList.toggle("open");
+$("nav").onclick = () => $("nav").classList.remove("open");
+</script></body></html>
