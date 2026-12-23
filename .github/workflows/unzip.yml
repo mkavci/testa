@@ -1,0 +1,31 @@
+name: Zip ac
+on:
+  push:
+    branches: [main]
+    paths: ['**.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ac, sil, kaydet
+        run: |
+          shopt -s nullglob
+          files=(*.zip)
+          [ ${#files[@]} -eq 0 ] && exit 0
+          for f in "${files[@]}"; do
+            unzip -o "$f" -x '.github/*' && rm "$f"
+          done
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Zip acildi"
+          git push
+      - name: Siteyi yeniden yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
